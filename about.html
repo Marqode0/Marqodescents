@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Marqode</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="promo-banner"><span>✨ Crafted in small batches for lasting impressions ✨</span></div>
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="brand-logo">Marqode</a>
+            <ul class="nav-links" id="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="shop.html">Shop Scents</a></li>
+                <li><a href="about.html" class="active">About</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+            <div class="nav-actions">
+                <a href="login.html" id="auth-link" class="auth-btn">Login</a>
+                <button class="hamburger" onclick="toggleMenu()" aria-label="Menu">
+                    ☰
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <section class="page-header">
+        <span class="sub-label">Our Story</span>
+        <h1>About Marqode</h1>
+        <p>Born from a love of bold scents and timeless elegance.</p>
+    </section>
+
+    <section class="why-section">
+        <div class="why-container">
+            <div class="why-text">
+                <h2>More than a perfume. A signature.</h2>
+                <p>Marqode was created to give fragrance lovers high-concentration, luxury perfumes without compromise. Each bottle is hand-blended in small batches using premium oils, carefully aged, and packaged to feel special from the moment it arrives.</p>
+                <p>Whether you love smoky oud, fresh citrus, or soft florals, every Marqode scent is designed to last 8–12+ hours and evolve beautifully on your skin.</p>
+            </div>
+            <div class="why-image">
+                <img src="https://images.unsplash.com/photo-1557170334-a9632e77c6e4?auto=format&fit=crop&w=700&q=80" alt="Marqode craftsmanship">
+            </div>
+        </div>
+    </section>
+
+    <section class="trust-bar">
+        <div class="trust-item">✦ Eau de Parfum Concentration</div>
+        <div class="trust-item">✦ Cruelty-Free Formula</div>
+        <div class="trust-item">✦ Small-Batch Blending</div>
+        <div class="trust-item">✦ Nationwide Delivery</div>
+    </section>
+
+    <footer class="site-footer">
+        <div class="footer-grid">
+            <div><h3>Marqode</h3><p>Luxury handcrafted perfumes made for lasting memories.</p></div>
+            <div><h4>Quick Links</h4><a href="index.html">Home</a><br><a href="shop.html">Shop Scents</a><br><a href="about.html">About</a><br><a href="contact.html">Contact</a></div>
+            <div><h4>Support</h4><a href="login.html">Login / Register</a><br><a href="contact.html">FAQs</a></div>
+        </div>
+        <p class="copyright">© 2026 Marqode. All rights reserved.</p>
+    </footer>
+
+    <script>
+        const user = JSON.parse(localStorage.getItem('marqode_user'));
+        if (user) {
+            document.getElementById('auth-link').innerText = 'Hi, ' + user.name + ' (Logout)';
+            document.getElementById('auth-link').onclick = (e) => { e.preventDefault(); localStorage.removeItem('marqode_user'); location.reload(); };
+        }
+
+        function toggleMenu() {
+            const links = document.getElementById('nav-links');
+            if (links) links.classList.toggle('mobile-open');
+        }
+    </script>
+</body>
+</html>

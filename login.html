@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login / Register | Marqode</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="promo-banner">
+        <span>✨ Login or Register to complete your Marqode order & track your fragrances ✨</span>
+    </div>
+
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="brand-logo">Marqode</a>
+            <ul class="nav-links" id="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="shop.html">Shop Scents</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <section class="auth-section">
+        <div class="auth-card">
+            <h1 id="auth-title">Welcome Back</h1>
+            <p class="auth-sub" id="auth-sub">Login to complete your order.</p>
+
+            <form id="auth-form" onsubmit="handleAuth(event)">
+                <div class="form-group" id="name-group" style="display:none;">
+                    <label>Full Name</label>
+                    <input type="text" id="name" placeholder="e.g. Ada Obi">
+                </div>
+                <div class="form-group">
+                    <label>Email Address</label>
+                    <input type="email" id="email" required placeholder="you@email.com">
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" id="password" required placeholder="••••••••">
+                </div>
+                <button type="submit" class="btn-primary" style="width:100%; border:none; cursor:pointer;" id="submit-btn">Login</button>
+            </form>
+
+            <p class="switch-auth">
+                <span id="switch-text">Don't have an account?</span>
+                <a href="#" onclick="toggleAuthMode(event)" id="switch-link">Register here</a>
+            </p>
+        </div>
+    </section>
+
+    <script>
+        let isRegister = false;
+
+        function toggleAuthMode(e) {
+            e.preventDefault();
+            isRegister = !isRegister;
+            document.getElementById('auth-title').innerText = isRegister ? 'Create Account' : 'Welcome Back';
+            document.getElementById('auth-sub').innerText = isRegister ? 'Register to order your Marqode scents.' : 'Login to complete your order.';
+            document.getElementById('name-group').style.display = isRegister ? 'block' : 'none';
+            document.getElementById('submit-btn').innerText = isRegister ? 'Register' : 'Login';
+            document.getElementById('switch-text').innerText = isRegister ? 'Already have an account?' : "Don't have an account?";
+            document.getElementById('switch-link').innerText = isRegister ? 'Login here' : 'Register here';
+        }
+
+        function handleAuth(e) {
+            e.preventDefault();
+            const email = document.getElementById('email').value.trim();
+            const password = document.getElementById('password').value.trim();
+            const name = document.getElementById('name').value.trim();
+
+            if (isRegister) {
+                if (!name) return alert('Please enter your full name.');
+                const user = { name, email, password };
+                localStorage.setItem('marqode_user', JSON.stringify(user));
+                alert('Account created! Redirecting...');
+                redirectAfterAuth();
+            } else {
+                const saved = JSON.parse(localStorage.getItem('marqode_user'));
+                if (!saved || saved.email !== email) {
+                    return alert('No account found with this email. Please register first.');
+                }
+                if (saved.password !== password) {
+                    return alert('Incorrect password.');
+                }
+                alert('Login successful!');
+                redirectAfterAuth();
+            }
+        }
+
+        function redirectAfterAuth() {
+            const redirect = localStorage.getItem('marqode_redirect') || 'index.html';
+            localStorage.removeItem('marqode_redirect');
+            window.location.href = redirect;
+        }
+
+        const user = JSON.parse(localStorage.getItem('marqode_user'));
+        if (user) {
+            document.getElementById('auth-title').innerText = 'Hi, ' + user.name;
+            document.getElementById('auth-sub').innerText = 'You are already logged in.';
+            document.getElementById('auth-form').style.display = 'none';
+            document.getElementById('switch-text').style.display = 'none';
+            document.getElementById('switch-link').innerText = 'Logout';
+            document.getElementById('switch-link').onclick = (e) => {
+                e.preventDefault();
+                localStorage.removeItem('marqode_user');
+                alert('Logged out successfully.');
+                location.reload();
+            };
+        }
+
+        function toggleMenu() {
+            const links = document.getElementById('nav-links');
+            if (links) links.classList.toggle('mobile-open');
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shop Scents | Marqode</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://js.paystack.co/v1/inline.js"></script>
+</head>
+<body>
+    <div class="promo-banner">
+        <span>✨ FREE DELIVERY ON ORDERS ABOVE ₦50,000 — CODE: <strong>MARQ15</strong> FOR 15% OFF ✨</span>
+    </div>
+
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="brand-logo">Marqode</a>
+            <ul class="nav-links" id="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="shop.html" class="active">Shop Scents</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+            <div class="nav-actions">
+                <a href="login.html" id="auth-link" class="auth-btn">Login</a>
+                <button class="cart-btn" onclick="toggleCart()">Bag <span id="cart-count" class="cart-badge">0</span></button>
+                <button class="hamburger" onclick="toggleMenu()" aria-label="Menu">☰</button>
+            </div>
+        </div>
+    </nav>
+
+    <section class="page-header">
+        <span class="sub-label">Marqode Collection</span>
+        <h1>All Perfumes</h1>
+        <p>Explore our full catalog of handcrafted Eau de Parfums.</p>
+    </section>
+
+    <section class="products-section" style="padding-top: 20px;">
+        <div class="filter-bar">
+            <button class="filter-btn active" onclick="filterProducts('all', this)">All</button>
+            <button class="filter-btn" onclick="filterProducts('oud', this)">Oud & Amber</button>
+            <button class="filter-btn" onclick="filterProducts('fresh', this)">Fresh & Citrus</button>
+            <button class="filter-btn" onclick="filterProducts('floral', this)">Floral & Musk</button>
+            <button class="filter-btn" onclick="filterProducts('unisex', this)">Unisex</button>
+        </div>
+
+        <div class="product-grid" id="shop-grid">
+            <!-- 8 Perfumes -->
+            <div class="product-card" data-cat="oud">
+                <div class="product-image"><span class="badge">Bestseller</span><img src="https://images.unsplash.com/photo-1592945403244-b3fbafd7f539?auto=format&fit=crop&w=600&q=80" alt="Oud Royale"></div>
+                <div class="product-info"><h3>Oud Royale</h3><p class="scent-notes">Warm Amber · Smoked Oud · Vanilla</p><div class="price-row"><span class="price">₦28,000</span><span class="size-tag">50ml</span></div><div class="card-actions"><a href="product.html" class="btn-view">View</a><button class="btn-add" onclick="addToCart('Oud Royale (50ml)', 28000)">Add to Bag</button></div></div>
+            </div>
+            <div class="product-card" data-cat="fresh">
+                <div class="product-image"><span class="badge blue-badge">Back in stock</span><img src="https://images.unsplash.com/photo-1587017539504-67cfbddac569?auto=format&fit=crop&w=600&q=80" alt="Velvet Mist"></div>
+                <div class="product-info"><h3>Velvet Mist</h3><p class="scent-notes">Bergamot · White Musk · Sea Salt</p><div class="price-row"><span class="price">₦24,500</span><span class="size-tag">50ml</span></div><div class="card-actions"><a href="product.html" class="btn-view">View</a><button class="btn-add" onclick="addToCart('Velvet Mist (50ml)', 24500)">Add to Bag</button></div></div>
+            </div>
+            <div class="product-card" data-cat="oud">
+                <div class="product-image"><span class="badge">Limited</span><img src="https://images.unsplash.com/photo-1523293182086-7651a899d37f?auto=format&fit=crop&w=600&q=80" alt="Noir Coco"></div>
+                <div class="product-info"><h3>Noir Coco</h3><p class="scent-notes">Roasted Tonka · Cocoa · Sandalwood</p><div class="price-row"><span class="price">₦31,000</span><span class="size-tag">50ml</span></div><div class="card-actions"><a href="product.html" class="btn-view">View</a><button class="btn-add" onclick="addToCart('Noir Coco (50ml)', 31000)">Add to Bag</button></div></div>
+            </div>
+            <div class="product-card" data-cat="floral">
+                <div class="product-image"><img src="https://images.unsplash.com/photo-1594035910387-fea47794261f?auto=format&fit=crop&w=600&q=80" alt="Rose Élixir"></div>
+                <div class="product-info"><h3>Rose Élixir</h3><p class="scent-notes">Damask Rose · Pink Pepper · Cedar</p><div class="price-row"><span class="price">₦26,000</span><span class="size-tag">50ml</span></div><div class="card-actions"><a href="product.html" class="btn-view">View</a><button class="btn-add" onclick="addToCart('Rose Élixir (50ml)', 26000)">Add to Bag</button></div></div>
+            </div>
+            <div class="product-card" data-cat="fresh">
+                <div class="product-image"><span class="badge">New</span><img src="https://images.unsplash.com/photo-1615634260167-c8cdede054de?auto=format&fit=crop&w=600&q=80" alt="Citrus Dawn"></div>
+                <div class="product-info"><h3>Citrus Dawn</h3><p class="scent-notes">Sicilian Lemon · Neroli · Vetiver</p><div class="price-row"><span class="price">₦22,000</span><span class="size-tag">50ml</span></div><div class="card-actions"><a href="product.html" class="btn-view">View</a><button class="btn-add" onclick="addToCart('Citrus Dawn (50ml)', 22000)">Add to Bag</button></div></div>
+            </div>
+            <div class="product-card" data-cat="unisex">
+                <div class="product-image"><span class="badge blue-badge">Unisex</span><img src="https://images.unsplash.com/photo-1595425970377-c9703cf48b6d?auto=format&fit=crop&w=600&q=80" alt="Amber Night"></div>
+                <div class="product-info"><h3>Amber Night</h3><p class="scent-notes">Golden Amber · Leather · Patchouli</p><div class="price-row"><span class="price">₦29,500</span><span class="size-tag">50ml</span></div><div class="card-actions"><a href="product.html" class="btn-view">View</a><button class="btn-add" onclick="addToCart('Amber Night (50ml)', 29500)">Add to Bag</button></div></div>
+            </div>
+            <div class="product-card" data-cat="floral">
+                <div class="product-image"><img src="https://images.unsplash.com/photo-1547887538-e3a2f32cb1cc?auto=format&fit=crop&w=600&q=80" alt="Jasmine Bloom"></div>
+                <div class="product-info"><h3>Jasmine Bloom</h3><p class="scent-notes">Night Jasmine · Orange Blossom · Musk</p><div class="price-row"><span class="price">₦23,000</span><span class="size-tag">50ml</span></div><div class="card-actions"><a href="product.html" class="btn-view">View</a><button class="btn-add" onclick="addToCart('Jasmine Bloom (50ml)', 23000)">Add to Bag</button></div></div>
+            </div>
+            <div class="product-card" data-cat="unisex">
+                <div class="product-image"><img src="https://images.unsplash.com/photo-1588405748880-12d1d2a59f75?auto=format&fit=crop&w=600&q=80" alt="Desert Vetiver"></div>
+                <div class="product-info"><h3>Desert Vetiver</h3><p class="scent-notes">Vetiver · Dry Cedar · Cardamom</p><div class="price-row"><span class="price">₦27,000</span><span class="size-tag">50ml</span></div><div class="card-actions"><a href="product.html" class="btn-view">View</a><button class="btn-add" onclick="addToCart('Desert Vetiver (50ml)', 27000)">Add to Bag</button></div></div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="site-footer">
+        <div class="footer-grid">
+            <div><h3>Marqode</h3><p>Luxury handcrafted perfumes made for lasting memories.</p></div>
+            <div><h4>Quick Links</h4><a href="index.html">Home</a><br><a href="shop.html">Shop Scents</a><br><a href="about.html">About</a><br><a href="contact.html">Contact</a></div>
+            <div><h4>Support</h4><a href="login.html">Login / Register</a><br><a href="contact.html">FAQs</a></div>
+        </div>
+        <p class="copyright">© 2026 Marqode. All rights reserved.</p>
+    </footer>
+
+    <div id="cart-overlay" class="cart-overlay" onclick="toggleCart()"></div>
+    <aside id="cart-drawer" class="cart-drawer">
+        <div class="cart-header"><h3>Your Bag</h3><button onclick="toggleCart()" class="close-cart">&times;</button></div>
+        <div id="cart-items" class="cart-items"><p class="empty-msg">Your bag is empty.</p></div>
+        <div class="cart-footer">
+            <div class="cart-total"><span>Total</span><strong id="cart-total-price">₦0</strong></div>
+            <button class="btn-paystack" onclick="payWithPaystack()">Pay with Paystack</button>
+            <button class="btn-whatsapp" onclick="checkoutWhatsApp()">Order via WhatsApp</button>
+        </div>
+    </aside>
+
+    <script>
+        let cart = JSON.parse(localStorage.getItem('marqode_cart')) || [];
+        const user = JSON.parse(localStorage.getItem('marqode_user'));
+        if (user) {
+            document.getElementById('auth-link').innerText = 'Hi, ' + user.name + ' (Logout)';
+            document.getElementById('auth-link').onclick = (e) => { e.preventDefault(); localStorage.removeItem('marqode_user'); location.reload(); };
+        }
+
+        function filterProducts(cat, btn) {
+            document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            document.querySelectorAll('#shop-grid .product-card').forEach(card => {
+                card.style.display = (cat === 'all' || card.dataset.cat === cat) ? 'flex' : 'none';
+            });
+        }
+
+        function toggleCart() { document.getElementById('cart-drawer').classList.toggle('open'); document.getElementById('cart-overlay').classList.toggle('open'); }
+        function addToCart(name, price) { cart.push({ name, price }); localStorage.setItem('marqode_cart', JSON.stringify(cart)); updateCartUI(); toggleCart(); }
+        function removeItem(index) { cart.splice(index, 1); localStorage.setItem('marqode_cart', JSON.stringify(cart)); updateCartUI(); }
+
+        function updateCartUI() {
+            const loggedIn = JSON.parse(localStorage.getItem('marqode_user'));
+            const cartItems = document.getElementById('cart-items');
+            const count = document.getElementById('cart-count');
+            const totalEl = document.getElementById('cart-total-price');
+
+            // If not logged in, show empty bag visually
+            if (!loggedIn) {
+                count.innerText = '0';
+                cartItems.innerHTML = '<p class="empty-msg">Please login to view your bag.</p>';
+                totalEl.innerText = '₦0';
+                return;
+            }
+
+            count.innerText = cart.length;
+            if (cart.length === 0) {
+                cartItems.innerHTML = '<p class="empty-msg">Your bag is empty.</p>';
+                totalEl.innerText = '₦0';
+                return;
+            }
+
+            let total = 0;
+            cartItems.innerHTML = cart.map((item, index) => {
+                total += item.price;
+                return `<div class="cart-item"><div><strong>${item.name}</strong><p>₦${item.price.toLocaleString()}</p></div><button onclick="removeItem(${index})">Remove</button></div>`;
+            }).join('');
+            totalEl.innerText = '₦' + total.toLocaleString();
+        }
+
+
+        function requireLogin() {
+            const loggedIn = JSON.parse(localStorage.getItem('marqode_user'));
+            if (!loggedIn) {
+                localStorage.setItem('marqode_redirect', 'shop.html');
+                alert('Please login or create an account to complete your order.');
+                window.location.href = 'login.html';
+                return false;
+            }
+            return true;
+        }
+
+        function payWithPaystack() {
+            if (cart.length === 0) return alert("Your bag is empty!");
+            if (!requireLogin()) return;
+            const total = cart.reduce((sum, item) => sum + item.price, 0);
+            const activeUser = JSON.parse(localStorage.getItem('marqode_user'));
+            let handler = PaystackPop.setup({
+                key: 'pk_test_c76a9ff947580cc7cdfbe0f0069a2ef4488bc762',
+                email: activeUser.email,
+                amount: total * 100, currency: 'NGN',
+                ref: 'MARQ_' + Math.floor((Math.random() * 1000000000) + 1),
+                callback: function(response) { alert('Payment successful! Ref: ' + response.reference); cart = []; localStorage.removeItem('marqode_cart'); updateCartUI(); toggleCart(); },
+                onClose: function() { alert('Payment window closed.'); }
+            });
+            handler.openIframe();
+        }
+
+        function checkoutWhatsApp() {
+            if (cart.length === 0) return alert("Your bag is empty!");
+            if (!requireLogin()) return;
+            let total = cart.reduce((sum, item) => sum + item.price, 0);
+            let message = "Hello Marqode! I'd like to order:%0A";
+            cart.forEach((item, i) => { message += `${i + 1}. ${item.name} - ₦${item.price.toLocaleString()}%0A`; });
+            message += `%0ATotal: ₦${total.toLocaleString()}`;
+            window.open(`https://wa.me/2348136900428?text=${message}`, '_blank');
+        }
+        updateCartUI();
+
+        function toggleMenu() {
+            const links = document.getElementById('nav-links');
+            if (links) links.classList.toggle('mobile-open');
+        }
+    </script>
+</body>
+</html>
